@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+:root,
+[data-theme="dark"] {
+  --bg: #070b14;
+  --elev: #0c1220;
+  --surface: #121a2b;
+  --surface-2: #1a2540;
+  --fg: #e7eef8;
+  --muted: #93a0b8;
+  --faint: #6d7c96;
+  --primary: #2f6fed;
+  --primary-fg: #f7f9ff;
+  --cyan: #3ec6e0;
+  --good: #3dbe86;
+  --warn: #e2a63a;
+  --bad: #e36b6b;
+  --on-good: #042117;
+  --on-warn: #2a1c04;
+  --on-bad: #2a0909;
+  --line: #ffffff1a;
+  --ring: 0 0 0 1px #ffffff14;
+  --pop: 0 18px 50px #00000073;
+  --grid: #ffffff07;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f3f6fb;
+  --elev: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #e7eef8;
+  --fg: #121826;
+  --muted: #52627a;
+  --faint: #7b8ba3;
+  --primary: #1d5fe8;
+  --primary-fg: #ffffff;
+  --cyan: #0c7490;
+  --good: #0e8a56;
+  --warn: #8a5b09;
+  --bad: #c23b3b;
+  --on-good: #e7f8f0;
+  --on-warn: #fff5e2;
+  --on-bad: #fdecec;
+  --line: #1018281a;
+  --ring: 0 0 0 1px #10182814, 0 1px 2px #1018280a;
+  --pop: 0 18px 44px #1018281f;
+  --grid: #1018280a;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elev: var(--elev);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-cyan: var(--cyan);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-on-good: var(--on-good);
+  --color-on-warn: var(--on-warn);
+  --color-on-bad: var(--on-bad);
+  --color-line: var(--line);
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+.app-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.card {
+  background: var(--surface);
+  box-shadow: var(--ring);
+  border-radius: 1rem;
+}
+
+.field {
+  background: var(--surface-2);
+  width: 100%;
+  min-height: 2.75rem;
+  color: var(--fg);
+  box-shadow: var(--ring);
+  font: inherit;
+  border: 0;
+  border-radius: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.875rem;
+}
+.field::placeholder {
+  color: var(--faint);
+}
+.field:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.25rem;
+}
